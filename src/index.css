@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 40 20% 97%;
+    --foreground: 25 40% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 40% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 40% 15%;
+
+    --primary: 25 60% 35%;
+    --primary-foreground: 40 25% 95%;
+
+    --secondary: 35 40% 85%;
+    --secondary-foreground: 25 40% 15%;
+
+    --muted: 40 15% 92%;
+    --muted-foreground: 25 25% 45%;
+
+    --accent: 30 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 25 60% 35%;
+
+    --radius: 0.75rem;
+    
+    --cafe-brown: 25 60% 35%;
+    --cafe-cream: 40 40% 92%;
+    --cafe-warm: 30 70% 55%;
+    --cafe-dark: 20 50% 20%;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 20 30% 10%;
+    --foreground: 40 25% 95%;
+
+    --card: 20 30% 12%;
+    --card-foreground: 40 25% 95%;
+
+    --popover: 20 30% 12%;
+    --popover-foreground: 40 25% 95%;
+
+    --primary: 30 70% 55%;
+    --primary-foreground: 20 30% 10%;
+
+    --secondary: 25 25% 20%;
+    --secondary-foreground: 40 25% 95%;
+
+    --muted: 25 25% 20%;
+    --muted-foreground: 40 20% 70%;
+
+    --accent: 30 70% 55%;
+    --accent-foreground: 20 30% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 25% 95%;
+
+    --border: 25 25% 20%;
+    --input: 25 25% 20%;
+    --ring: 30 70% 55%;
+    
+    --cafe-brown: 30 70% 55%;
+    --cafe-cream: 25 25% 20%;
+    --cafe-warm: 30 70% 55%;
+    --cafe-dark: 20 30% 10%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+
+
+/* Newly added */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Better scroll offset approach using pseudo-elements */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Create invisible pseudo-elements for scroll targets */
+section[id]::before {
+  content: '';
+  display: block;
+  height: 80px; /* Mobile offset */
+  margin-top: -80px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  section[id]::before {
+    height: 90px;
+    margin-top: -90px;
+  }
+}
+
+@media (min-width: 768px) {
+  section[id]::before {
+    height: 100px;
+    margin-top: -100px;
+  }
+}
+
+/* Remove default margin/padding that might interfere */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Ensure full width layout */
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
